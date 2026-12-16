@@ -1,0 +1,174 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/inc
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.incidencetheorylean.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/inc")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 27)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8548)
+    (:md/sha256 "ab1be13ed68c51bd0abd2bc290e243ce1460f87611f7bccbe89e93af435a47a1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "RELEASING.md")
+    (:md/role :doc)
+    (:md/bytes 2320)
+    (:md/sha256 "a5a69961a1aa40a565a89df6a31322539bbe41a457eb4df0bdd32327974471bf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "RESEARCH_LOG.md")
+    (:md/role :doc)
+    (:md/bytes 659515)
+    (:md/sha256 "0a9f0279ae61f50f8881c48acf10ffcf4d11b7ea664ca01706109c5de4e7dfe2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "arxiv/README.md")
+    (:md/role :readme)
+    (:md/bytes 1980)
+    (:md/sha256 "b8b111c888dc53a4084cdff7ee19c66e1f96bc20102b28f5273790f9928ef085"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/adr/2607100600-inc-theory-maturity-cycle41.md")
+    (:md/role :adr)
+    (:md/bytes 333308)
+    (:md/sha256 "041c1421fdabe5faf76dc28a0de78563d0e2ddcc920d252ddef75a4b4219699c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/adr/2607121930-resonance-as-central-primitive.md")
+    (:md/role :adr)
+    (:md/bytes 16009)
+    (:md/sha256 "e17710a2816aa20e3efaf22a83713a0ed7e035e885bfa57ef1bbfe198667e156"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/260714-incidence-theory-paper-program.md")
+    (:md/role :adr)
+    (:md/bytes 31597)
+    (:md/sha256 "24ad8f21583fa4af5ca8db3171d604c722de2ed51fae08e6f9c5b10a0febd707"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/2607141850-complete-proof-gap.md")
+    (:md/role :adr)
+    (:md/bytes 29178)
+    (:md/sha256 "7d7866347bf157648efd9b3d780e494981d57d2b9de56eab9ed0b27639ef0971"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/history/post-cycle-41.md")
+    (:md/role :doc)
+    (:md/bytes 206809)
+    (:md/sha256 "4f7d44abdeeb9e97f9adc6ad05c18b9ff9610806430e7f54cac94c51d977dabf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/inc-proof-completion-audit.md")
+    (:md/role :doc)
+    (:md/bytes 2548)
+    (:md/sha256 "ba3304bab878594e20a5629f1b4dc2b8f55b313be880a15183b98abbd565d445"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/index.md")
+    (:md/role :doc)
+    (:md/bytes 9621)
+    (:md/sha256 "2595e010b2cf215783ab3713a66c91302fa2c61c2d9dc70ad2c043e0fe3af3b3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/papers/incidence-quotient-outline.md")
+    (:md/role :doc)
+    (:md/bytes 55651)
+    (:md/sha256 "982c09ebf4a1863388b3d0b7ab6b0fca81ff4cf7ed3214d6f130c9a0cab9a6db"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "docs/papers/incidence-related-work.md")
+    (:md/role :doc)
+    (:md/bytes 14349)
+    (:md/sha256 "4830861e8629d58d7b8364b55a749e18be4f710deb218bd26a3db8d18c354c3c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/papers/incidence-theorem-index.md")
+    (:md/role :doc)
+    (:md/bytes 1201)
+    (:md/sha256 "eb3a4a5f6d99d233f8fb16d7171b0813c31e2659fdbcfd6317313041292b869b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/papers/mechanized-prior-art-audit.md")
+    (:md/role :doc)
+    (:md/bytes 5663)
+    (:md/sha256 "1be6c5dd25a6ed4b70faa864578ee99455fde64f20ce7019e657c397677c6983"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/papers/public-database-coverage-log.md")
+    (:md/role :doc)
+    (:md/bytes 6364)
+    (:md/sha256 "6647d6585ae6c6340c597c8cafe01322473f3fc7c0a7f32762514849ea955350"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/papers/specialist-review-packet.md")
+    (:md/role :spec)
+    (:md/bytes 3339)
+    (:md/sha256 "5ca09735fb7685124a691cf20b1ef6e7bd2cc116a4496dce5d9f93c12b07cfc7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/proofs/README.md")
+    (:md/role :readme)
+    (:md/bytes 5353)
+    (:md/sha256 "d7b39c0caffe2e68e5d3bfc75f7ca84eadfa168ed3c8c52ad97f70736162dddd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "docs/status.md")
+    (:md/role :doc)
+    (:md/bytes 67267)
+    (:md/sha256 "8c6db6d0cda076d4d0be8d2e3ba3891f99c4a5f3c379f448ac11cb3fcb2e0346"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "docs/verification.md")
+    (:md/role :doc)
+    (:md/bytes 12437)
+    (:md/sha256 "0e9636cbf7fd50f3c977df414542ba382ecdeda32898bffccedddac767c8648c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "incidence-theory/README.md")
+    (:md/role :readme)
+    (:md/bytes 2239)
+    (:md/sha256 "0e2e3e1d640f0927f11b84b2f4530de0497d898d0a1e662aef94b8757503358b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "journal/mscs/README.md")
+    (:md/role :readme)
+    (:md/bytes 995)
+    (:md/sha256 "a357ecb323e323b23177050539457fb7dd57ac0ee4de7044bdd61793565b6b40"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "journal/mscs/cover-letter.md")
+    (:md/role :doc)
+    (:md/bytes 1714)
+    (:md/sha256 "c4796a1a85c6c36d576ee91db292af50318c5670ea62b86916d4ef310f694d42"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "posts/arxiv_post.md")
+    (:md/role :doc)
+    (:md/bytes 4780)
+    (:md/sha256 "364c7be7f77965fad91687c73e5722b8f71678b71c8085521e65e144ef00c20a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "posts/lmcs_post.md")
+    (:md/role :doc)
+    (:md/bytes 1732)
+    (:md/sha256 "77a27afb854fe95ed2f6e35f9aa778b5b178bb123b0c0fe5e4fbe51a0c3fdc80"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "posts/mscs_post.md")
+    (:md/role :doc)
+    (:md/bytes 1669)
+    (:md/sha256 "caa0d5af3bc50ee4f3d5cfc07555a42ec681723c7a728ad8b89bb9d7490c5794"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "posts/synthese_post.md")
+    (:md/role :doc)
+    (:md/bytes 1803)
+    (:md/sha256 "45f2f7172250215d56df19ba0123c40dc6fce889b0955755e4f2f1babcb6075a"))
+
+)
