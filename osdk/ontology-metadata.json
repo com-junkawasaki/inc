@@ -1,0 +1,2728 @@
+{
+  "actionTypes": {
+    "audit-proof-completion": {
+      "apiName": "audit-proof-completion",
+      "description": "Executes the completion audit pipeline to verify whether a proof obligation gap has been closed.",
+      "displayName": "Audit Proof Completion",
+      "operations": [
+        {
+          "objectTypeApiName": "CompletionClaim",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "axiomId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AxiomId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimId",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimText",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedAxioms": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedAxioms",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submissionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmissionDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VerificationScore",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.audit-proof-completion",
+      "status": "ACTIVE"
+    },
+    "check-axiom-conservativity": {
+      "apiName": "check-axiom-conservativity",
+      "description": "Validates that an axiom is scoped conservatively over the reference foundation (HF and Mathlib ZFSet models).",
+      "displayName": "Check Axiom Conservativity",
+      "operations": [
+        {
+          "objectTypeApiName": "AxiomDeclaration",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "axiomId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AxiomId",
+          "required": true,
+          "typeClasses": []
+        },
+        "axiomLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AxiomLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isConservative": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConservative",
+          "required": true,
+          "typeClasses": []
+        },
+        "isFoundation": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFoundation",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastAuditDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastAuditDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statementHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatementHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.check-axiom-conservativity",
+      "status": "ACTIVE"
+    },
+    "register-dependent-context": {
+      "apiName": "register-dependent-context",
+      "description": "Registers a new dependent type-theoretic context and initiates coherence and target-invariance checks.",
+      "displayName": "Register Dependent Context",
+      "operations": [
+        {
+          "objectTypeApiName": "DependentContext",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contextId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContextId",
+          "required": true,
+          "typeClasses": []
+        },
+        "contextName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContextName",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "creationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hasTargetInvariance": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasTargetInvariance",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCoherent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCoherent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "presheafCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PresheafCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "translationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TranslationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-dependent-context",
+      "status": "ACTIVE"
+    },
+    "validate-translation-hypotheses": {
+      "apiName": "validate-translation-hypotheses",
+      "description": "Checks whether all explicit hypotheses for a translation preservation/reflection are discharged.",
+      "displayName": "Validate Translation Hypotheses",
+      "operations": [
+        {
+          "objectTypeApiName": "TranslationPreservation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hypothesisCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HypothesisCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preservesIncidence": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PreservesIncidence",
+          "required": true,
+          "typeClasses": []
+        },
+        "preservesResonance": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PreservesResonance",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceStructure": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceStructure",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetStructure": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetStructure",
+          "required": true,
+          "typeClasses": []
+        },
+        "translationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TranslationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-translation-hypotheses",
+      "status": "ACTIVE"
+    },
+    "verify-resonance-symmetry": {
+      "apiName": "verify-resonance-symmetry",
+      "description": "Runs the ResonanceSpec check to confirm that a resonance relation satisfies the symmetric physical law.",
+      "displayName": "Verify Resonance Symmetry",
+      "operations": [
+        {
+          "objectTypeApiName": "ResonanceRelation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "emergentMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EmergentMode",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "incidenceLeft": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncidenceLeft",
+          "required": true,
+          "typeClasses": []
+        },
+        "incidenceRight": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncidenceRight",
+          "required": true,
+          "typeClasses": []
+        },
+        "isMultiValued": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsMultiValued",
+          "required": false,
+          "typeClasses": []
+        },
+        "isSymmetric": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSymmetric",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastVerified": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resonanceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResonanceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-resonance-symmetry",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AxiomDeclaration": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "supportedClaims",
+          "cardinality": "MANY",
+          "displayName": "supportedClaims",
+          "linkTypeRid": "ri.AxiomDeclaration.axiom-supports-claim.CompletionClaim",
+          "objectTypeApiName": "CompletionClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AxiomDeclaration",
+        "datasources": [],
+        "description": "An axiom (A1 through A17) declared in the incidence-theory foundation.",
+        "displayName": "Axiom Declaration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "axiomId",
+        "properties": {
+          "axiomId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AxiomId",
+            "rid": "ri.AxiomDeclaration.axiomId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "axiomLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AxiomLabel",
+            "rid": "ri.AxiomDeclaration.axiomLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AxiomDeclaration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AxiomDeclaration.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AxiomDeclaration.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AxiomDeclaration.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AxiomDeclaration.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isConservative": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConservative",
+            "rid": "ri.AxiomDeclaration.isConservative",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFoundation": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFoundation",
+            "rid": "ri.AxiomDeclaration.isFoundation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastAuditDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAuditDate",
+            "rid": "ri.AxiomDeclaration.lastAuditDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AxiomDeclaration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AxiomDeclaration.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statementHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatementHash",
+            "rid": "ri.AxiomDeclaration.statementHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AxiomDeclaration.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AxiomDeclaration.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AxiomDeclaration",
+        "status": "ACTIVE",
+        "titleProperty": "axiomId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CompletionClaim": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "supportingAxioms",
+          "cardinality": "ONE",
+          "displayName": "supportingAxioms",
+          "foreignKeyPropertyApiName": "axiomId",
+          "linkTypeRid": "ri.AxiomDeclaration.axiom-supports-claim.CompletionClaim",
+          "objectTypeApiName": "AxiomDeclaration",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "auditedArtifacts",
+          "linkTypeRid": "ri.CompletionClaim.claim-audits-artifact.LeanProofArtifact",
+          "objectTypeApiName": "LeanProofArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CompletionClaim",
+        "datasources": [],
+        "description": "A claim that a specific proof obligation or gap has been completed within the formalization.",
+        "displayName": "Completion Claim",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "claimId",
+        "properties": {
+          "axiomId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AxiomId",
+            "rid": "ri.CompletionClaim.axiomId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CompletionClaim.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.CompletionClaim.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimText",
+            "rid": "ri.CompletionClaim.claimText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CompletionClaim.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CompletionClaim.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CompletionClaim.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CompletionClaim.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.CompletionClaim.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CompletionClaim.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedAxioms": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedAxioms",
+            "rid": "ri.CompletionClaim.relatedAxioms",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CompletionClaim.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmissionDate",
+            "rid": "ri.CompletionClaim.submissionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CompletionClaim.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CompletionClaim.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VerificationScore",
+            "rid": "ri.CompletionClaim.verificationScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CompletionClaim",
+        "status": "ACTIVE",
+        "titleProperty": "claimId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DependentContext": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "containedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "containedArtifacts",
+          "linkTypeRid": "ri.DependentContext.context-contains-artifact.LeanProofArtifact",
+          "objectTypeApiName": "LeanProofArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceTranslations",
+          "cardinality": "ONE",
+          "displayName": "sourceTranslations",
+          "foreignKeyPropertyApiName": "translationId",
+          "linkTypeRid": "ri.TranslationPreservation.translation-maps-context.DependentContext",
+          "objectTypeApiName": "TranslationPreservation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DependentContext",
+        "datasources": [],
+        "description": "A dependent type-theoretic context used in the scoped syntax and semantic substitution constructions.",
+        "displayName": "Dependent Context",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "contextId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DependentContext.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contextId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContextId",
+            "rid": "ri.DependentContext.contextId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contextName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContextName",
+            "rid": "ri.DependentContext.contextName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DependentContext.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreationDate",
+            "rid": "ri.DependentContext.creationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DependentContext.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DependentContext.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DependentContext.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasTargetInvariance": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasTargetInvariance",
+            "rid": "ri.DependentContext.hasTargetInvariance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCoherent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCoherent",
+            "rid": "ri.DependentContext.isCoherent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DependentContext.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "presheafCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PresheafCount",
+            "rid": "ri.DependentContext.presheafCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DependentContext.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "translationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TranslationId",
+            "rid": "ri.DependentContext.translationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DependentContext.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DependentContext.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DependentContext",
+        "status": "ACTIVE",
+        "titleProperty": "contextId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "LeanProofArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "resonanceRelations",
+          "cardinality": "ONE",
+          "displayName": "resonanceRelations",
+          "foreignKeyPropertyApiName": "resonanceId",
+          "linkTypeRid": "ri.ResonanceRelation.resonance-involves-artifact.LeanProofArtifact",
+          "objectTypeApiName": "ResonanceRelation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "containingContexts",
+          "cardinality": "ONE",
+          "displayName": "containingContexts",
+          "foreignKeyPropertyApiName": "contextId",
+          "linkTypeRid": "ri.DependentContext.context-contains-artifact.LeanProofArtifact",
+          "objectTypeApiName": "DependentContext",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditingClaims",
+          "cardinality": "ONE",
+          "displayName": "auditingClaims",
+          "foreignKeyPropertyApiName": "claimId",
+          "linkTypeRid": "ri.CompletionClaim.claim-audits-artifact.LeanProofArtifact",
+          "objectTypeApiName": "CompletionClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "LeanProofArtifact",
+        "datasources": [],
+        "description": "A Lean 4 source file or proof module within the incidence-theory formalization.",
+        "displayName": "Lean Proof Artifact",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "artifactId",
+        "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.LeanProofArtifact.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LeanProofArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.LeanProofArtifact.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contextId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContextId",
+            "rid": "ri.LeanProofArtifact.contextId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LeanProofArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dependencyCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DependencyCount",
+            "rid": "ri.LeanProofArtifact.dependencyCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.LeanProofArtifact.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.LeanProofArtifact.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "filePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FilePath",
+            "rid": "ri.LeanProofArtifact.filePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.LeanProofArtifact.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModified": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModified",
+            "rid": "ri.LeanProofArtifact.lastModified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lineCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LineCount",
+            "rid": "ri.LeanProofArtifact.lineCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LeanProofArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proofStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProofStatus",
+            "rid": "ri.LeanProofArtifact.proofStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LeanProofArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resonanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResonanceId",
+            "rid": "ri.LeanProofArtifact.resonanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.LeanProofArtifact.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.LeanProofArtifact.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.LeanProofArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "artifactId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ResonanceRelation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "proofArtifacts",
+          "cardinality": "MANY",
+          "displayName": "proofArtifacts",
+          "linkTypeRid": "ri.ResonanceRelation.resonance-involves-artifact.LeanProofArtifact",
+          "objectTypeApiName": "LeanProofArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.incidence-theory-lean-to-repository-anchor.ResonanceRelation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.incidence-theory-lean-to-canonical-parent.ResonanceRelation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ResonanceRelation",
+        "datasources": [],
+        "description": "A ternary resonance relation instance (i, j, k) where incidences i and j resonate with emergent mode k.",
+        "displayName": "Resonance Relation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "resonanceId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResonanceRelation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ResonanceRelation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ResonanceRelation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emergentMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EmergentMode",
+            "rid": "ri.ResonanceRelation.emergentMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ResonanceRelation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ResonanceRelation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "incidenceLeft": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncidenceLeft",
+            "rid": "ri.ResonanceRelation.incidenceLeft",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "incidenceRight": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncidenceRight",
+            "rid": "ri.ResonanceRelation.incidenceRight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isMultiValued": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsMultiValued",
+            "rid": "ri.ResonanceRelation.isMultiValued",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSymmetric": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSymmetric",
+            "rid": "ri.ResonanceRelation.isSymmetric",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastVerified": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastVerified",
+            "rid": "ri.ResonanceRelation.lastVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResonanceRelation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResonanceRelation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resonanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResonanceId",
+            "rid": "ri.ResonanceRelation.resonanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ResonanceRelation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ResonanceRelation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ResonanceRelation",
+        "status": "ACTIVE",
+        "titleProperty": "resonanceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TranslationPreservation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "mappedContexts",
+          "cardinality": "MANY",
+          "displayName": "mappedContexts",
+          "linkTypeRid": "ri.TranslationPreservation.translation-maps-context.DependentContext",
+          "objectTypeApiName": "DependentContext",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TranslationPreservation",
+        "datasources": [],
+        "description": "A record of a translation between incidence structures that preserves or reflects structure.",
+        "displayName": "Translation Preservation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "translationId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TranslationPreservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TranslationPreservation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TranslationPreservation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TranslationPreservation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TranslationPreservation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hypothesisCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HypothesisCount",
+            "rid": "ri.TranslationPreservation.hypothesisCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TranslationPreservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preservesIncidence": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PreservesIncidence",
+            "rid": "ri.TranslationPreservation.preservesIncidence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preservesResonance": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PreservesResonance",
+            "rid": "ri.TranslationPreservation.preservesResonance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TranslationPreservation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceStructure": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceStructure",
+            "rid": "ri.TranslationPreservation.sourceStructure",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetStructure": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetStructure",
+            "rid": "ri.TranslationPreservation.targetStructure",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "translationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TranslationId",
+            "rid": "ri.TranslationPreservation.translationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TranslationPreservation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TranslationPreservation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TranslationPreservation",
+        "status": "ACTIVE",
+        "titleProperty": "translationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "incidenceTheoryLeanGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "incidenceTheoryLeanGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.incidence-theory-lean-to-repository-anchor.ResonanceRelation",
+          "objectTypeApiName": "ResonanceRelation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "incidenceTheoryLeanDomainItems",
+          "cardinality": "MANY",
+          "displayName": "incidenceTheoryLeanDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.incidence-theory-lean-to-canonical-parent.ResonanceRelation",
+          "objectTypeApiName": "ResonanceRelation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "comJunkawasakiInc",
+    "description": "A formal ontology tracking Lean 4 proof artifacts, resonance relations, and dependent type-theoretic constructions from the incidence-theory formalization.",
+    "displayName": "Theory of Incidence Ontology",
+    "rid": "ri.ontology.main.ontology.com-junkawasaki-inc-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
+    },
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
+    },
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
+    },
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

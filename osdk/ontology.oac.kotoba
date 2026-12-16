@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/inc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.incidencetheorylean.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/inc")
+  (:iri-base "https://itonami.cloud/ns/incidence-theory-lean#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :incidence-theory-lean/ResonanceRelation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/resonanceId)
+    (:required [:incidence-theory-lean/resonanceId :incidence-theory-lean/incidenceLeft :incidence-theory-lean/incidenceRight :incidence-theory-lean/emergentMode :incidence-theory-lean/isSymmetric :incidence-theory-lean/isMultiValued :incidence-theory-lean/lastVerified])
+    (:invariant "For all resonance instances, if resonance(i,j,k) holds then resonance(j,i,k) also holds.")
+    (:meaning "Governs the symmetric physical law for ternary resonance relations."))
+
+  (class :incidence-theory-lean/LeanProofArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/artifactId)
+    (:required [:incidence-theory-lean/artifactId :incidence-theory-lean/filePath :incidence-theory-lean/proofStatus :incidence-theory-lean/lineCount :incidence-theory-lean/dependencyCount :incidence-theory-lean/lastModified :incidence-theory-lean/resonanceId :incidence-theory-lean/contextId :incidence-theory-lean/claimId])
+    (:invariant "A DependentContext is coherent if and only if all substitution naturality squares commute.")
+    (:meaning "Ensures dependent contexts satisfy coherence conditions for semantic substitution."))
+
+  (class :incidence-theory-lean/AxiomDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/axiomId)
+    (:required [:incidence-theory-lean/axiomId :incidence-theory-lean/axiomLabel :incidence-theory-lean/isFoundation :incidence-theory-lean/isConservative :incidence-theory-lean/statementHash :incidence-theory-lean/lastAuditDate])
+    (:invariant "An axiom is conservative if and only if every theorem provable from it is already provable in the reference foundation.")
+    (:meaning "Guards that axiom declarations do not introduce new theorems over the reference model."))
+
+  (class :incidence-theory-lean/DependentContext
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/contextId)
+    (:required [:incidence-theory-lean/contextId :incidence-theory-lean/contextName :incidence-theory-lean/isCoherent :incidence-theory-lean/hasTargetInvariance :incidence-theory-lean/presheafCount :incidence-theory-lean/creationDate :incidence-theory-lean/translationId])
+    (:invariant "For any DependentContext with hasTargetInvariance=true, all formation constructors yield target-equivalent results.")
+    (:meaning "Maintains the invariant that dependent formation and scoped operations preserve target types."))
+
+  (class :incidence-theory-lean/CompletionClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/claimId)
+    (:required [:incidence-theory-lean/claimId :incidence-theory-lean/claimText :incidence-theory-lean/isVerified :incidence-theory-lean/verificationScore :incidence-theory-lean/relatedAxioms :incidence-theory-lean/submissionDate :incidence-theory-lean/axiomId])
+    (:invariant "A CompletionClaim with isVerified=true must have verificationScore >= 1.0 and a non-null submissionDate.")
+    (:meaning "Enforces that no CompletionClaim is marked verified without a passing audit."))
+
+  (class :incidence-theory-lean/TranslationPreservation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incidence-theory-lean/translationId)
+    (:required [:incidence-theory-lean/translationId :incidence-theory-lean/sourceStructure :incidence-theory-lean/targetStructure :incidence-theory-lean/preservesIncidence :incidence-theory-lean/preservesResonance :incidence-theory-lean/hypothesisCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a translation between incidence structures that preserves or reflects structure."))
+
+  (relation :incidence-theory-lean/resonanceInvolvesArtifact
+    (:from :incidence-theory-lean/ResonanceRelation)
+    (:to :incidence-theory-lean/LeanProofArtifact)
+    (:foreign-key :incidence-theory-lean/resonanceId))
+
+  (relation :incidence-theory-lean/axiomSupportsClaim
+    (:from :incidence-theory-lean/AxiomDeclaration)
+    (:to :incidence-theory-lean/CompletionClaim)
+    (:foreign-key :incidence-theory-lean/axiomId))
+
+  (relation :incidence-theory-lean/contextContainsArtifact
+    (:from :incidence-theory-lean/DependentContext)
+    (:to :incidence-theory-lean/LeanProofArtifact)
+    (:foreign-key :incidence-theory-lean/contextId))
+
+  (relation :incidence-theory-lean/translationMapsContext
+    (:from :incidence-theory-lean/TranslationPreservation)
+    (:to :incidence-theory-lean/DependentContext)
+    (:foreign-key :incidence-theory-lean/translationId))
+
+  (relation :incidence-theory-lean/claimAuditsArtifact
+    (:from :incidence-theory-lean/CompletionClaim)
+    (:to :incidence-theory-lean/LeanProofArtifact)
+    (:foreign-key :incidence-theory-lean/claimId))
+
+  (cross-relation :incidence-theory-lean/incidenceTheoryLeanToRepositoryAnchor
+    (:from :incidence-theory-lean/ResonanceRelation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :incidence-theory-lean/repositoryAnchorId))
+
+  (cross-relation :incidence-theory-lean/incidenceTheoryLeanToCanonicalParent
+    (:from :incidence-theory-lean/ResonanceRelation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :incidence-theory-lean/canonicalTargetId))
+
+  (action :incidence-theory-lean/verify-resonance-symmetry
+    (:target :incidence-theory-lean/ResonanceRelation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the ResonanceSpec check to confirm that a resonance relation satisfies the symmetric physical law."))
+
+  (action :incidence-theory-lean/audit-proof-completion
+    (:target :incidence-theory-lean/CompletionClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the completion audit pipeline to verify whether a proof obligation gap has been closed."))
+
+  (action :incidence-theory-lean/register-dependent-context
+    (:target :incidence-theory-lean/DependentContext)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new dependent type-theoretic context and initiates coherence and target-invariance checks."))
+
+  (action :incidence-theory-lean/check-axiom-conservativity
+    (:target :incidence-theory-lean/AxiomDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates that an axiom is scoped conservatively over the reference foundation (HF and Mathlib ZFSet models)."))
+
+  (action :incidence-theory-lean/validate-translation-hypotheses
+    (:target :incidence-theory-lean/TranslationPreservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether all explicit hypotheses for a translation preservation/reflection are discharged."))
+
+)
