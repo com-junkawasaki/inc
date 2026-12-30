@@ -1,3 +1,4 @@
+import IncidenceTheory.Becoming.Realization
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
 import IncidenceTheory.ReferenceFoundationConservativity
@@ -121,3 +122,33 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms incDepScopedApplyTargetPackageTheorem
 #print axioms incDepScopedApplyRecursiveInstantiationTargetCoherence
 #print axioms incDepScopedApplyInstantiationTargetCoherence
+
+-- Individuation, occurrence and inheritance
+#print axioms IncidenceCore.Becoming.reach_insert_iff
+#print axioms IncidenceCore.Becoming.mutual_insert_iff
+#print axioms IncidenceCore.Becoming.first_birth
+#print axioms IncidenceCore.Becoming.first_birth_iff
+#print axioms IncidenceCore.Becoming.candidate_closed
+#print axioms IncidenceCore.Becoming.outgoing_no_return
+#print axioms IncidenceCore.Becoming.incoming_no_return
+#print axioms IncidenceCore.Becoming.first_birth_boundary
+#print axioms IncidenceCore.Becoming.Encoding.decode_candidate
+#print axioms IncidenceCore.Becoming.Reach.edge
+#print axioms IncidenceCore.Becoming.Reach.trans
+#print axioms IncidenceCore.Becoming.Reach.map
+#print axioms IncidenceCore.Becoming.mutual_equivalence
+#print axioms IncidenceCore.Becoming.collapse_reach
+#print axioms IncidenceCore.Becoming.decomposition_iff
+#print axioms IncidenceCore.Becoming.exists_candidate_iff
+#print axioms IncidenceCore.Becoming.no_candidate_iff
+#print axioms IncidenceCore.Becoming.mutual_rename
+#print axioms IncidenceCore.Becoming.inherits_least
+#print axioms IncidenceCore.Becoming.inherits_covers
+#print axioms IncidenceCore.Becoming.inherits_monotone
+#print axioms IncidenceCore.Becoming.History.empty_window
+#print axioms IncidenceCore.Becoming.histories_differ
+#print axioms IncidenceCore.Becoming.history_not_determined
+#print axioms IncidenceCore.Becoming.Presentation.position_universal
+#print axioms IncidenceCore.Becoming.Encoding.decode_graph
+#print axioms IncidenceCore.Becoming.History.reciprocal_birth
+#print axioms IncidenceCore.Becoming.History.change_without_individual_ids
