@@ -4,6 +4,7 @@ import IncidenceTheory.Becoming.SelfMaintenance
 import IncidenceTheory.Becoming.Endogenous
 import IncidenceTheory.Becoming.Intervention
 import IncidenceTheory.Becoming.Turnover
+import IncidenceTheory.Becoming.Calibration
 import IncidenceTheory.Becoming.RepairExample
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
@@ -137,6 +138,12 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.branching_obstruction
 #print axioms IncidenceCore.Becoming.fork_no_partition
 #print axioms IncidenceCore.Becoming.merge_no_partition
+#print axioms IncidenceCore.Becoming.timed_exists
+#print axioms IncidenceCore.Becoming.timed_sum
+#print axioms IncidenceCore.Becoming.calibrated_iff
+#print axioms IncidenceCore.Becoming.calibrated_stage
+#print axioms IncidenceCore.Becoming.return_cost_zero
+#print axioms IncidenceCore.Becoming.inconsistent_shortcut
 #print axioms IncidenceCore.Becoming.candidate_closed
 #print axioms IncidenceCore.Becoming.outgoing_no_return
 #print axioms IncidenceCore.Becoming.incoming_no_return
