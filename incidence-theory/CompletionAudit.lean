@@ -1,5 +1,4 @@
-import IncidenceTheory.Becoming.Realization
-import IncidenceTheory.Becoming.LineageQuotient
+import IncidenceTheory.Becoming.Examples
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
 import IncidenceTheory.ReferenceFoundationConservativity
@@ -137,6 +136,19 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.incoming_no_return
 #print axioms IncidenceCore.Becoming.first_birth_boundary
 #print axioms IncidenceCore.Becoming.Encoding.decode_candidate
+#print axioms IncidenceCore.Becoming.precedes_refl
+#print axioms IncidenceCore.Becoming.precedes_trans
+#print axioms IncidenceCore.Becoming.precedes_antisymm
+#print axioms IncidenceCore.Becoming.stage_injective_iff
+#print axioms IncidenceCore.Becoming.clock_factor
+#print axioms IncidenceCore.Becoming.dated_no_candidate
+#print axioms IncidenceCore.Becoming.duration_not_determined
+#print axioms IncidenceCore.Becoming.Examples.realized_example
+#print axioms IncidenceCore.Becoming.Examples.forward
+#print axioms IncidenceCore.Becoming.Examples.before
+#print axioms IncidenceCore.Becoming.Examples.close_loop
+#print axioms IncidenceCore.Becoming.Examples.side_exit
+#print axioms IncidenceCore.Becoming.Examples.no_return_no_birth
 #print axioms IncidenceCore.Becoming.Reach.edge
 #print axioms IncidenceCore.Becoming.Reach.trans
 #print axioms IncidenceCore.Becoming.Reach.map
@@ -167,3 +179,8 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.Encoding.decode_graph
 #print axioms IncidenceCore.Becoming.History.reciprocal_birth
 #print axioms IncidenceCore.Becoming.History.change_without_individual_ids
+#print axioms IncidenceCore.Becoming.failure_preserves_iff
+#print axioms IncidenceCore.Becoming.recovery_iff
+#print axioms IncidenceCore.Becoming.rewiring_no_new_paths
+#print axioms IncidenceCore.Becoming.repair_requires_new_route
+#print axioms IncidenceCore.Becoming.passive_trace_ambiguous

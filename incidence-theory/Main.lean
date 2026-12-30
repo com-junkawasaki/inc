@@ -1,5 +1,6 @@
-import IncidenceTheory.Becoming.Realization
 import IncidenceTheory.Becoming.LineageQuotient
+import IncidenceTheory.Becoming.EmergentTime
+import IncidenceTheory.Becoming.SelfMaintenance
 import IncidenceTheory.GraphModel
 import IncidenceTheory.Peano
 import IncidenceTheory.Integers
