@@ -1,4 +1,4 @@
-import IncidenceTheory.Becoming.Examples
+import IncidenceTheory.Becoming.RepairExample
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
 import IncidenceTheory.ReferenceFoundationConservativity
@@ -173,9 +173,20 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.inherits_covers
 #print axioms IncidenceCore.Becoming.inherits_monotone
 #print axioms IncidenceCore.Becoming.History.empty_window
+#print axioms IncidenceCore.Becoming.Response.replay_exact
+#print axioms IncidenceCore.Becoming.Response.replay_necessary
+#print axioms IncidenceCore.Becoming.Response.clamped_before
+#print axioms IncidenceCore.Becoming.Response.clamped_step
+#print axioms IncidenceCore.Becoming.Response.distinguish_iff
+#print axioms IncidenceCore.Becoming.Response.distinguish_block
 #print axioms IncidenceCore.Becoming.lineage_descent_iff
 #print axioms IncidenceCore.Becoming.lineage_unique
 #print axioms IncidenceCore.Becoming.bisim_loses_lineage
+#print axioms IncidenceCore.Becoming.Response.balance_correct
+#print axioms IncidenceCore.Becoming.Response.maintained_iff
+#print axioms IncidenceCore.Becoming.Response.finite_reserve_iff
+#print axioms IncidenceCore.Becoming.Response.renewable
+#print axioms IncidenceCore.Becoming.Response.generated_maintained
 #print axioms IncidenceCore.Becoming.histories_differ
 #print axioms IncidenceCore.Becoming.history_not_determined
 #print axioms IncidenceCore.Becoming.Reach.reverse
@@ -190,6 +201,18 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.Encoding.decode_graph
 #print axioms IncidenceCore.Becoming.History.reciprocal_birth
 #print axioms IncidenceCore.Becoming.History.change_without_individual_ids
+#print axioms IncidenceCore.Becoming.Response.generated_closed
+#print axioms IncidenceCore.Becoming.Response.restore_iff
+#print axioms IncidenceCore.Becoming.Response.pair_extinct
+#print axioms IncidenceCore.Becoming.Response.single_restore_iff
+#print axioms IncidenceCore.Becoming.Response.block_repair_iff
+#print axioms IncidenceCore.Becoming.Examples.pair_back
+#print axioms IncidenceCore.Becoming.Examples.pair_ok
+#print axioms IncidenceCore.Becoming.Examples.survivor
+#print axioms IncidenceCore.Becoming.Examples.repairable_strike
+#print axioms IncidenceCore.Becoming.Examples.strike_limit
+#print axioms IncidenceCore.Becoming.Examples.harvest_sustains
+#print axioms IncidenceCore.Becoming.Examples.flip_intervention
 #print axioms IncidenceCore.Becoming.failure_preserves_iff
 #print axioms IncidenceCore.Becoming.recovery_iff
 #print axioms IncidenceCore.Becoming.rewiring_no_new_paths

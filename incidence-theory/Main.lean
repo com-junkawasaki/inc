@@ -2,6 +2,7 @@ import IncidenceTheory.Becoming.LineageQuotient
 import IncidenceTheory.Becoming.EmergentTime
 import IncidenceTheory.Becoming.SelfMaintenance
 import IncidenceTheory.Becoming.Endogenous
+import IncidenceTheory.Becoming.Intervention
 import IncidenceTheory.GraphModel
 import IncidenceTheory.Peano
 import IncidenceTheory.Integers
