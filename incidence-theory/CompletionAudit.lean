@@ -1,3 +1,9 @@
+import IncidenceTheory.Becoming.LineageQuotient
+import IncidenceTheory.Becoming.EmergentTime
+import IncidenceTheory.Becoming.SelfMaintenance
+import IncidenceTheory.Becoming.Endogenous
+import IncidenceTheory.Becoming.Intervention
+import IncidenceTheory.Becoming.Turnover
 import IncidenceTheory.Becoming.RepairExample
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
@@ -218,3 +224,8 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.rewiring_no_new_paths
 #print axioms IncidenceCore.Becoming.repair_requires_new_route
 #print axioms IncidenceCore.Becoming.passive_trace_ambiguous
+#print axioms IncidenceCore.Becoming.inherits_recipient
+#print axioms IncidenceCore.Becoming.block_at
+#print axioms IncidenceCore.Becoming.unique_successor_iff
+#print axioms IncidenceCore.Becoming.exact_turnover_iff
+#print axioms IncidenceCore.Becoming.split_successors
