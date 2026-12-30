@@ -1,4 +1,5 @@
 import IncidenceTheory.Becoming.Realization
+import IncidenceTheory.Becoming.LineageQuotient
 import IncidenceTheory.GraphModel
 import IncidenceTheory.Peano
 import IncidenceTheory.Integers
