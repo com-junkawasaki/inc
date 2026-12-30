@@ -1,8 +1,3 @@
-import IncidenceTheory.Becoming.LineageQuotient
-import IncidenceTheory.Becoming.EmergentTime
-import IncidenceTheory.Becoming.SelfMaintenance
-import IncidenceTheory.Becoming.Endogenous
-import IncidenceTheory.Becoming.Intervention
 import IncidenceTheory.Becoming.Turnover
 import IncidenceTheory.Becoming.Calibration
 import IncidenceTheory.Becoming.Ignition

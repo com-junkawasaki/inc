@@ -703,3 +703,11 @@ IC665-becoming-lineagequotient	checked	incidence-theory/IncidenceTheory/Becoming
 IC666-becoming-selfmaintenance	checked	incidence-theory/IncidenceTheory/Becoming/SelfMaintenance.lean	theorem repair_requires_new_route	Recovering lost reach requires a new route in the interval.
 IC667-becoming-emergenttime	checked	incidence-theory/IncidenceTheory/Becoming/EmergentTime.lean	theorem clock_factor	Monotone natural clocks factor uniquely through stages.
 IC668-becoming-examples	checked	incidence-theory/IncidenceTheory/Becoming/Examples.lean	theorem realized_example	Concrete incidence model satisfying the two-window theorem.
+IC669-becoming-endogenous	checked	incidence-theory/IncidenceTheory/Becoming/Endogenous.lean	theorem window_birth_iff	Exact realized birth criterion for bounded response to an acyclic seed.
+IC670-becoming-repair	checked	incidence-theory/IncidenceTheory/Becoming/Repair.lean	theorem restore_iff	Exact restoration of a closed allowed relation after deletion.
+IC671-becoming-maintenance	checked	incidence-theory/IncidenceTheory/Becoming/Maintenance.lean	theorem maintained_iff	Prefix criterion for repeated restoration with survivor-dependent income.
+IC672-becoming-intervention	checked	incidence-theory/IncidenceTheory/Becoming/Intervention.lean	theorem distinguish_iff	A one-round clamp separates the two models iff a fresh link is generated.
+IC673-becoming-repairexample	checked	incidence-theory/IncidenceTheory/Becoming/RepairExample.lean	theorem flip_intervention	A concrete Inc with survivor-funded recovery and a separating intervention.
+IC674-becoming-turnover	checked	incidence-theory/IncidenceTheory/Becoming/Turnover.lean	theorem unique_successor_iff	Unique covering successor with at least two recipients iff they mutually reach.
+IC675-becoming-calibration	checked	incidence-theory/IncidenceTheory/Becoming/Calibration.lean	theorem calibrated_iff	Rooted clocks exist uniquely iff path totals are consistent.
+IC676-becoming-ignition	checked	incidence-theory/IncidenceTheory/Becoming/Ignition.lean	theorem sparked_birth_iff	Empty-start birth under a funded left-unit source and response rule.
