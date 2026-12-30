@@ -75,17 +75,89 @@ on the original occurrences unless the two-coordinate test passes.
   `dated_no_candidate` explains why strictly advancing handoffs cannot
   double as the within-window interaction relation.
 
-Open work includes endogenous firing rules, causal intervention criteria,
-overlapping and nested individuals, and recovering elapsed physical time
-with additional empirical structure. The formal results do not entail
-that a block is alive, conscious or metaphysically independent.
+## P2 — when does an admissible mode fire?
+
+The following results use the additional laws in namespace `Response`.
+Write A(x,y) for the Inc condition `resonance x c y` at a fixed middle
+label c. One funded round retains the current relation R and adds all
+permitted replies to existing links. One unit pays for a whole synchronous
+round, including idle rounds. A newly added link can trigger a reply only
+on the next round. The cost model does not count links.
+
+| Initial records | Rule | First non-singleton candidate in the realized port quotient |
+| --- | --- | --- |
+| Acyclic seed | Retain and reply | At tick 1 iff the budget is positive and some x → y with x ≠ y admits y → x. |
+| Empty | Every event requires a prior event | Never, even with a time-dependent rule. |
+| Empty | Also fire the allowed left-unit mode in every funded round | At tick 2 iff at least two rounds are funded, c differs from the unit, and A(c,unit) holds. |
+
+`window_birth_iff` in Endogenous.lean and `sparked_birth_iff` in
+Ignition.lean cover every observation time. `saturated` explains the
+one-step bound for reply alone. `no_seed` gives the general obstruction.
+The unit law implies permission. The decision to realize the unit mode
+is an explicit source rule (`ignition_step`). In `source_example` the
+same glue gives different outcomes when the return mode is toggled.
+An empty record set still presupposes the Inc structure and dynamics.
+
+## P2 — damage, renewal and a controlled comparison
+
+1. **Repair.** Suppose R is allowed and closed under permitted replies.
+   For survivors S contained in R, `restore_iff` gives exact recovery
+   iff S already equals R or the round is funded and the reverse of every
+   missing edge survives. Losing both directions is permanent under
+   reply alone (`pair_extinct`). Restoring an entire relation is stronger
+   than recovering its blocks. `block_repair_iff` treats a single deletion
+   that actually destroyed an internal route.
+2. **Maintenance.** At each round, remove links, respond using the
+   current balance, debit one unit down to a floor of zero, then credit
+   income computed from survivors. Income is available next round.
+   `maintained_iff` tests every prefix against the balance along the
+   fully restored trace. With real, repairable damage each round and no
+   income, n rounds succeed iff n does not exceed the initial balance
+   (`finite_reserve_iff`). Positive initial funding and income of at least
+   one each round suffice indefinitely for repairable damage.
+   `generated_maintained` connects birth to this result using a separate
+   maintenance reserve. The target block never enters the update.
+3. **Intervention.** An external model carries surviving links and adds
+   a prerecorded supply. `replay_exact` matches every observed relation.
+   `replay_necessary` says every matching input must contain the replay
+   links. `distinguish_iff` separates the two models immediately after
+   a one-round cutoff iff that round would add a new link. A block-level
+   test can use loss of an internal path (`distinguish_block`).
+4. **Witness.** In RepairExample.lean the generated reverse direction
+   fails every round. The surviving forward link yields one credit.
+   `strike_limit`, `harvest_sustains` and `flip_intervention` compare
+   depletion, renewal and external replay in the same Inc example.
+   The internal block is present after each update. It can disappear
+   between damage and repair.
+
+## P2 — turnover and elapsed counts
+
+- **Turnover.** For handoffs between different carriers, assume at least
+  two distinct recipients. `unique_successor_iff` characterizes one
+  inherited block containing all of them by pairwise mutual reach.
+  `exact_turnover_iff` additionally excludes outsiders when membership
+  must equal the recipient set. `split_successors` shows that even a
+  total handoff alone permits a split.
+- **Calibration.** Supply nonnegative integer edge lengths and a root
+  reaching every position. `calibrated_iff` gives a unique additive
+  clock with zero at the root iff all paths from the root to each
+  destination have equal totals. The clock descends to stages and
+  every edge on a cycle has length zero. `inconsistent_shortcut` shows
+  why acyclicity alone fails.
+
+These are conditional models. Open questions include the origin of the
+firing rule, a resource production law justified independently of the
+example, identification among unknown mechanisms, endogenous handoffs
+during turnover, overlapping or nested blocks and empirical clock units.
+The results do not establish that a block is alive or conscious.
 
 ## Reproduction
 
 Use the repository toolchain. From `incidence-theory/`:
 
 ```sh
-lake build IncidenceTheory.Becoming.Examples
+lake build IncidenceTheory.Becoming.RepairExample IncidenceTheory.Becoming.Ignition \
+  IncidenceTheory.Becoming.Turnover IncidenceTheory.Becoming.Calibration
 lake build
 lake env lean CompletionAudit.lean
 ```

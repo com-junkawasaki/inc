@@ -1,3 +1,4 @@
+import IncidenceTheory.Becoming.Endogenous
 import IncidenceTheory.Becoming.EmergentTime
 import IncidenceTheory.Becoming.SelfMaintenance
 import IncidenceTheory.Becoming.LineageQuotient
@@ -56,5 +57,41 @@ theorem no_return_no_birth : ¬ ∃ C, Candidate (Insert branch 2 3) C := by
   intro h
   have le := forward ((first_birth_iff before (by decide : 2 ≠ 3)).mp h)
   omega
+
+end IncidenceCore.Becoming.Examples
+
+namespace IncidenceCore.Becoming.Examples
+open Response
+
+def initialFlip (x y : Option Bool) := x = some false ∧ y = some true
+
+theorem initialFlip_allowed : ∀ x y, initialFlip x y → allowed flipInc (some true) x y :=
+  fun _ _ e => .inr ⟨rfl,.inl e⟩
+
+theorem initialFlip_dag : AntisymmReach initialFlip := by
+  have shape : ∀ {x y}, Reach initialFlip x y → x = y ∨ initialFlip x y := by
+    intro x y path
+    induction path with
+    | refl => exact .inl rfl
+    | step _ edge ih =>
+      rcases ih with rfl | old
+      · exact .inr edge
+      · exact .inr ⟨old.1,edge.2⟩
+  intro x y m
+  rcases shape m.1 with e | f
+  · exact e
+  rcases shape m.2 with e | g
+  · exact e.symm
+  · cases f.1.symm.trans g.2
+
+/-- One realized direction at time zero, with no timed external input. -/
+theorem generated_flip (b : Nat) :
+    let h := history flipInc (some true) initialFlip b initialFlip_allowed
+    (¬ ∃ C, Candidate (h.window 0 ports).flow C) ∧
+      ∀ n : Nat, (∃ C, Candidate (h.window (n+1) ports).flow C) ↔ 0 < b := by
+  refine ⟨initial_absent _ _ _ _ _ initialFlip_dag, fun n => ?_⟩
+  rw [window_birth_iff _ _ _ _ _ initialFlip_dag]
+  exact ⟨And.left,fun pos => ⟨pos,some false,some true,by decide,⟨rfl,rfl⟩,
+    .inr ⟨rfl,.inr ⟨rfl,rfl⟩⟩⟩⟩
 
 end IncidenceCore.Becoming.Examples
