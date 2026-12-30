@@ -1,3 +1,4 @@
+import IncidenceTheory.Becoming.Examples
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
 import IncidenceTheory.ReferenceFoundationConservativity
@@ -121,3 +122,65 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms incDepScopedApplyTargetPackageTheorem
 #print axioms incDepScopedApplyRecursiveInstantiationTargetCoherence
 #print axioms incDepScopedApplyInstantiationTargetCoherence
+
+-- Individuation, occurrence and inheritance
+#print axioms IncidenceCore.Becoming.reach_insert_iff
+#print axioms IncidenceCore.Becoming.mutual_insert_iff
+#print axioms IncidenceCore.Becoming.first_birth
+#print axioms IncidenceCore.Becoming.first_birth_iff
+#print axioms IncidenceCore.Becoming.branching_obstruction
+#print axioms IncidenceCore.Becoming.fork_no_partition
+#print axioms IncidenceCore.Becoming.merge_no_partition
+#print axioms IncidenceCore.Becoming.candidate_closed
+#print axioms IncidenceCore.Becoming.outgoing_no_return
+#print axioms IncidenceCore.Becoming.incoming_no_return
+#print axioms IncidenceCore.Becoming.first_birth_boundary
+#print axioms IncidenceCore.Becoming.Encoding.decode_candidate
+#print axioms IncidenceCore.Becoming.precedes_refl
+#print axioms IncidenceCore.Becoming.precedes_trans
+#print axioms IncidenceCore.Becoming.precedes_antisymm
+#print axioms IncidenceCore.Becoming.stage_injective_iff
+#print axioms IncidenceCore.Becoming.clock_factor
+#print axioms IncidenceCore.Becoming.dated_no_candidate
+#print axioms IncidenceCore.Becoming.duration_not_determined
+#print axioms IncidenceCore.Becoming.Examples.realized_example
+#print axioms IncidenceCore.Becoming.Examples.forward
+#print axioms IncidenceCore.Becoming.Examples.before
+#print axioms IncidenceCore.Becoming.Examples.close_loop
+#print axioms IncidenceCore.Becoming.Examples.side_exit
+#print axioms IncidenceCore.Becoming.Examples.no_return_no_birth
+#print axioms IncidenceCore.Becoming.Reach.edge
+#print axioms IncidenceCore.Becoming.Reach.trans
+#print axioms IncidenceCore.Becoming.Reach.map
+#print axioms IncidenceCore.Becoming.mutual_equivalence
+#print axioms IncidenceCore.Becoming.collapse_reach
+#print axioms IncidenceCore.Becoming.decomposition_iff
+#print axioms IncidenceCore.Becoming.exists_candidate_iff
+#print axioms IncidenceCore.Becoming.no_candidate_iff
+#print axioms IncidenceCore.Becoming.mutual_rename
+#print axioms IncidenceCore.Becoming.inherits_least
+#print axioms IncidenceCore.Becoming.inherits_covers
+#print axioms IncidenceCore.Becoming.inherits_monotone
+#print axioms IncidenceCore.Becoming.History.empty_window
+#print axioms IncidenceCore.Becoming.lineage_descent_iff
+#print axioms IncidenceCore.Becoming.lineage_unique
+#print axioms IncidenceCore.Becoming.bisim_loses_lineage
+#print axioms IncidenceCore.Becoming.histories_differ
+#print axioms IncidenceCore.Becoming.history_not_determined
+#print axioms IncidenceCore.Becoming.Reach.reverse
+#print axioms IncidenceCore.Becoming.ComparableBy.flip
+#print axioms IncidenceCore.Becoming.comparable_step
+#print axioms IncidenceCore.Becoming.comparable_trans
+#print axioms IncidenceCore.Becoming.chainPartition_unique
+#print axioms IncidenceCore.Becoming.chainPartition_exists
+#print axioms IncidenceCore.Becoming.Reach.date
+#print axioms IncidenceCore.Becoming.chainPartition_iff
+#print axioms IncidenceCore.Becoming.Presentation.position_universal
+#print axioms IncidenceCore.Becoming.Encoding.decode_graph
+#print axioms IncidenceCore.Becoming.History.reciprocal_birth
+#print axioms IncidenceCore.Becoming.History.change_without_individual_ids
+#print axioms IncidenceCore.Becoming.failure_preserves_iff
+#print axioms IncidenceCore.Becoming.recovery_iff
+#print axioms IncidenceCore.Becoming.rewiring_no_new_paths
+#print axioms IncidenceCore.Becoming.repair_requires_new_route
+#print axioms IncidenceCore.Becoming.passive_trace_ambiguous

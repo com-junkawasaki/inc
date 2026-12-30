@@ -109,6 +109,7 @@ or priority claim for this paper.
 
 ## Documentation
 
+- [Relational individuation, histories and limits](docs/relational-individuation.md)
 - [Current authoritative status](docs/status.md)
 - [Proof map](docs/proofs/README.md)
 - [Verification guide](docs/verification.md)
