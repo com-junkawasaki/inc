@@ -5,6 +5,7 @@ import IncidenceTheory.Becoming.Endogenous
 import IncidenceTheory.Becoming.Intervention
 import IncidenceTheory.Becoming.Turnover
 import IncidenceTheory.Becoming.Calibration
+import IncidenceTheory.Becoming.Ignition
 import IncidenceTheory.Becoming.RepairExample
 import IncidenceTheory.FoundationIncidenceWitness
 import IncidenceTheory.FoundationCompletion
@@ -173,6 +174,11 @@ open IncidenceCore.ReferenceFoundation.IncProof
 #print axioms IncidenceCore.Becoming.Examples.initialFlip_allowed
 #print axioms IncidenceCore.Becoming.Examples.initialFlip_dag
 #print axioms IncidenceCore.Becoming.Examples.generated_flip
+#print axioms IncidenceCore.Becoming.Response.source_allowed
+#print axioms IncidenceCore.Becoming.Response.source_dag
+#print axioms IncidenceCore.Becoming.Response.ignition_step
+#print axioms IncidenceCore.Becoming.Response.sparked_birth_iff
+#print axioms IncidenceCore.Becoming.Examples.source_example
 #print axioms IncidenceCore.Becoming.Reach.edge
 #print axioms IncidenceCore.Becoming.Reach.trans
 #print axioms IncidenceCore.Becoming.Reach.map
